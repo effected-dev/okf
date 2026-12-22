@@ -11,6 +11,10 @@ pnpm run lint:md
 pnpm exec okfit validate
 ```
 
-Pull requests are checked by [`silk.yml`](.github/workflows/silk.yml), which runs
-[savvy-web/silk](https://github.com/savvy-web/silk) with an inline plan. Commits are
+The Savvy Web bot checks pull requests, the merge queue's merged results and commits on `main`. It
+dispatches [`silk.yml`](.github/workflows/silk.yml), which runs the bot's plan with
+[savvy-web/silk](https://github.com/savvy-web/silk) and reports each check back. Commits are
 conventional and signed off ([DCO](DCO)). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+`Savvy Web` is the required check on `main`, so a pull request merges only when it passes, both on the
+pull request and in the merge queue.
